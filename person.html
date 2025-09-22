@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Person Class Hierarchy</title>
+</head>
+<body>
+    <h1>Person Class Hierarchy Demo</h1>
+    <div id="output"></div>
+    
+    <script>
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+            
+            introduce() {
+                return `Hi, I'm ${this.name}, ${this.age} years old.`;
+            }
+        }
+
+        class Student extends Person {
+            constructor(name, age, grade) {
+                super(name, age);
+                this.grade = grade;
+            }
+            
+            study() {
+                return `${this.name} is studying in grade ${this.grade}.`;
+            }
+        }
+
+        class Teacher extends Person {
+            constructor(name, age, subject) {
+                super(name, age);
+                this.subject = subject;
+            }
+            
+            teach() {
+                return `${this.name} teaches ${this.subject}.`;
+            }
+        }
+
+        // Create subclass instances
+        class HighSchoolStudent extends Student {
+            constructor(name, age, grade, club) {
+                super(name, age, grade);
+                this.club = club;
+            }
+            
+            joinClub() {
+                return `${this.name} joined the ${this.club} club.`;
+            }
+        }
+
+        class Professor extends Teacher {
+            constructor(name, age, subject, degree) {
+                super(name, age, subject);
+                this.degree = degree;
+            }
+            
+            research() {
+                return `Prof. ${this.name} has a ${this.degree} in ${this.subject}.`;
+            }
+        }
+
+        // Demo hierarchy
+        const person = new Person("John", 30);
+        const student = new Student("Alice", 16, "10th");
+        const hsStudent = new HighSchoolStudent("Bob", 17, "12th", "Drama");
+        const teacher = new Teacher("Mr. Smith", 35, "Math");
+        const professor = new Professor("Dr. Brown", 45, "Physics", "PhD");
+
+        document.getElementById('output').innerHTML = `
+            <h3>Person:</h3>
+            <p>${person.introduce()}</p>
+            
+            <h3>Student:</h3>
+            <p>${student.introduce()}</p>
+            <p>${student.study()}</p>
+            
+            <h3>HighSchool Student:</h3>
+            <p>${hsStudent.introduce()}</p>
+            <p>${hsStudent.study()}</p>
+            <p>${hsStudent.joinClub()}</p>
+            
+            <h3>Teacher:</h3>
+            <p>${teacher.introduce()}</p>
+            <p>${teacher.teach()}</p>
+            
+            <h3>Professor:</h3>
+            <p>${professor.introduce()}</p>
+            <p>${professor.teach()}</p>
+            <p>${professor.research()}</p>
+        `;
+    </script>
+</body>
+</html>
